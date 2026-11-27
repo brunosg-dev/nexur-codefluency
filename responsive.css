@@ -1,0 +1,44 @@
+/* Normal workspace: one settings grid instead of separate floating rows. */
+body:not(.focus) header{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto auto;gap:16px;height:auto;min-height:76px;padding:14px clamp(14px,2.5vw,34px)}
+body:not(.focus) header button{margin:0;white-space:nowrap}
+body:not(.focus) .brand{display:flex;align-items:center;flex-wrap:wrap;gap:0;min-width:0}
+body:not(.focus) .brand strong{white-space:nowrap}
+body:not(.focus) .badge{overflow-wrap:anywhere}
+body:not(.focus) .layout{grid-template-columns:clamp(190px,18vw,255px) minmax(0,1fr);width:100%;max-width:1800px}
+body:not(.focus) main{padding:clamp(18px,2.5vw,36px);min-width:0}
+body:not(.focus) .intro h1{font-size:clamp(26px,2.7vw,38px);line-height:1.2;overflow-wrap:break-word}
+body:not(.focus) .intro>p:last-child{margin-bottom:20px}
+body:not(.focus) .toolbar{align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+body:not(.focus) .rep{margin:0;display:flex;align-items:center;gap:12px}
+body:not(.focus) .rep strong{font-size:24px;white-space:nowrap}
+body:not(.focus) #settingsPanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;align-items:end;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px;margin:0 0 20px}
+body:not(.focus) #settingsPanel::before{content:'Practice settings';grid-column:1/-1;font-size:14px;font-weight:600;color:var(--text)}
+body:not(.focus) #settingsPanel .mode-settings,body:not(.focus) #settingsPanel .lab-controls,body:not(.focus) #settingsPanel .keyboard-settings{display:contents}
+body:not(.focus) #settingsPanel label{min-width:0;gap:7px;order:0;font-size:14px}
+body:not(.focus) #settingsPanel select,body:not(.focus) #settingsPanel input[type=number]{width:100%;min-width:0;max-width:100%;height:44px;font-size:14px}
+body:not(.focus) #settingsPanel .check{order:2;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:7px;align-items:center;gap:10px;line-height:1.4}
+body:not(.focus) #settingsPanel .check input{flex:none;margin:0}
+body:not(.focus) #keyboardDetection{order:3;grid-column:1/-1;max-width:none;margin:0;font-size:12px;overflow-wrap:anywhere}
+body:not(.focus) .editor-heading{gap:16px;align-items:center;flex-wrap:wrap}body:not(.focus) #exerciseTitle{min-width:0;overflow-wrap:anywhere}
+body:not(.focus) .editor-footer{flex-wrap:wrap;gap:10px}
+body:not(.focus) .custom-form{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.focus) .custom-form input,body:not(.focus) .custom-form select,body:not(.focus) .custom-form textarea{min-width:0;max-width:100%}
+body:not(.focus) .coach{flex-direction:row;gap:12px}body:not(.focus) #hands{flex:0 0 clamp(130px,15vw,210px);width:auto}
+body:not(.focus) #keyboard{min-width:430px}body:not(.focus) .coach{overflow-x:auto}
+@media(max-width:1100px){body:not(.focus) .badge{display:none}body:not(.focus) header{grid-template-columns:minmax(0,1fr) auto auto}body:not(.focus) .layout{grid-template-columns:190px minmax(0,1fr)}body:not(.focus) aside{padding:24px 12px}body:not(.focus) main{padding:22px 18px}}
+@media(max-width:850px){body:not(.focus) .layout{display:block}body:not(.focus) aside{min-height:0;padding:14px 18px;border-right:0;border-bottom:1px solid var(--border)}body:not(.focus) aside>.eyebrow,body:not(.focus) .aside-note{display:none}body:not(.focus) aside h2{margin:0 0 10px;font-size:15px}body:not(.focus) #library{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px}body:not(.focus) .exercise{flex:0 0 190px;min-width:0}body:not(.focus) .wide{width:auto;margin-top:8px;padding:7px 12px}body:not(.focus) .stats{gap:12px}body:not(.focus) .stats strong{font-size:26px}}
+@media(max-width:540px){body:not(.focus) header{grid-template-columns:1fr 1fr;gap:10px;padding:12px}body:not(.focus) .brand{grid-column:1/-1;justify-content:center}body:not(.focus) header button{width:100%;padding:8px;font-size:14px}body:not(.focus) main{padding:18px 12px}body:not(.focus) #settingsPanel{padding:14px;gap:12px}body:not(.focus) .rep{gap:8px}body:not(.focus) .rep span{max-width:115px;line-height:1.3}body:not(.focus) #restart{font-size:14px;padding:8px 10px}body:not(.focus) .custom-form{grid-template-columns:minmax(0,1fr)}body:not(.focus) .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}body:not(.focus) .stats>div:nth-child(2){border:0}body:not(.focus) footer{flex-wrap:wrap;gap:8px}}
+/* The focus settings popover also wraps without changing the approved workspace. */
+body.focus #settingsPanel .mode-settings{flex-wrap:wrap}body.focus #settingsPanel label{min-width:0;max-width:100%}body.focus #settingsPanel select{min-width:0;max-width:100%}body.focus #settingsPanel .keyboard-settings{justify-content:flex-start}body.focus #settingsPanel .keyboard-settings label{order:0}body.focus #settingsPanel .keyboard-settings p{width:100%}
+
+/* Sticky navigation and grouped, reflowing workspace. */
+header{position:sticky;top:0;z-index:30;background:var(--bg)}
+body:not(.focus) #library{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible}
+#library details{margin:0;min-width:0}#library summary{padding:10px;font-weight:600;color:var(--accent)}
+#library .exercise{overflow-wrap:anywhere;font-size:14px;padding:9px;min-width:0}
+.project-tabs,.runner-controls{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-bottom:1px solid var(--border);flex-shrink:0}
+.project-tabs button,.runner-controls button{font-size:12px;padding:6px 10px}.project-tabs [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#consoleOutput{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:180px;min-height:65px;padding:12px;margin:0;font:13px/1.6 Consolas,monospace;background:var(--bg)}
+#projectPanel textarea{min-height:150px;width:100%;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--border);padding:12px;font:14px/1.5 Consolas,monospace}
+#projectPanel{scroll-margin-top:150px}.preview-panel{min-width:0}body.focus .preview-panel{overflow:auto}body.focus .preview-panel iframe{min-height:140px}
+@media(max-width:850px){body:not(.focus) #library{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.focus) #library .exercise{width:100%}}
+@media(max-width:540px){body:not(.focus) #library{grid-template-columns:minmax(0,1fr)}.brand{overflow-wrap:anywhere}.panel-title{flex-wrap:wrap;gap:8px}}

@@ -1,0 +1,7 @@
+[
+  {"id":"js-variables","name":"01 · Variables & intention","language":"javascript","code":"// Give each value a clear purpose.\nconst dailyMinutes = 15;\nlet completedDays = 4;\n\ncompletedDays += 1;\nconst totalMinutes = dailyMinutes * completedDays;"},
+  {"id":"js-functions","name":"02 · Small, useful functions","language":"javascript","code":"// Turn one small idea into a reusable function.\nfunction progressLabel(completed, target) {\n    const percent = Math.round((completed / target) * 100);\n    return `${percent}% complete`;\n}\n\nconst label = progressLabel(5, 20);"},
+  {"id":"js-dom","name":"03 · A little DOM interaction","language":"javascript","code":"// This is practice text, not executable code.\nconst button = document.querySelector(\"#practice\");\nconst message = document.querySelector(\"#message\");\n\nbutton.addEventListener(\"click\", () => {\n    message.textContent = \"One more small win.\";\n});"},
+  {"id":"html-card","name":"04 · A semantic HTML card","language":"html","code":"<!-- Build a small learning card. -->\n<article class=\"lesson\">\n    <h2>Practice with purpose</h2>\n    <p>Understand one idea. Repeat it carefully.</p>\n    <button type=\"button\">Start learning</button>\n</article>"},
+  {"id":"css-card","name":"05 · Give the card some space","language":"css","code":"/* A calm layout for focused practice. */\n.lesson {\n    display: grid;\n    gap: 16px;\n    padding: 24px;\n    background: #191c21;\n    border-radius: 12px;\n}\n\n.lesson h2 {\n    color: #b8e986;\n}"}
+]

@@ -1,0 +1,43 @@
+/* A viewport-sized practice workspace. No browser zoom or transforms. */
+.mode-settings{display:flex;gap:18px;align-items:end;margin-bottom:18px}#settingsPanel{margin-bottom:20px}#settingsToggle,#previewToggle{display:none}
+body.focus{height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body.focus header{height:50px;min-height:50px;padding:0 18px;gap:14px;flex-wrap:nowrap}
+body.focus header button{padding:6px 12px;font-size:14px}
+body.focus .layout{display:block;max-width:none;width:100%;flex:1;min-height:0;margin:0}
+body.focus main{height:100%;padding:8px 16px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:38px minmax(0,1fr) auto 22px;gap:8px;position:relative}
+body.focus .toolbar{grid-column:1/-1;grid-row:1;align-items:center;margin:0;gap:12px;flex-wrap:nowrap}
+body.focus #settingsToggle,body.focus #previewToggle{display:inline-block;padding:5px 12px;font-size:14px}
+body.focus .rep{display:flex;align-items:center;gap:10px;margin-left:auto}body.focus .rep strong{font-size:20px}body.focus .rep span{font-size:12px}
+body.focus #restart{padding:5px 12px;font-size:14px}
+body.focus #settingsPanel{display:none;position:absolute;top:52px;right:16px;z-index:10;width:min(680px,calc(100% - 32px));max-height:calc(100% - 65px);overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px;box-shadow:0 18px 55px #0009}
+body.focus.settings-open #settingsPanel{display:block}body.focus #settingsPanel .keyboard-settings{margin-top:12px}
+body.focus .editor-card{grid-column:1;grid-row:2;min-height:0;min-width:0;display:flex;flex-direction:column}
+body.focus .editor-heading{padding:8px 14px;flex-shrink:0}
+body.focus .hint{display:none}
+body.focus .typing-area{flex:1;min-height:0;max-height:none;padding-top:12px;padding-bottom:16px;overscroll-behavior:contain;scrollbar-width:thin}
+body.focus .editor-footer{flex-shrink:0;min-height:30px;padding:4px 12px}
+body.focus .editor-footer span{font-size:11px}body.focus .editor-footer button{padding:3px 10px}
+body.focus #referenceBox{overflow:auto;min-height:0;max-height:70%;padding:12px}
+body.focus .editor-card:has(#referenceBox:not([hidden])) .typing-area{display:none}
+body.focus .keyboard-panel{grid-column:1/-1;grid-row:3;min-height:0;margin:0}
+body.focus .keyboard-panel .panel-title{padding:5px 14px;flex-wrap:nowrap}
+body.focus .coach{flex-direction:row;max-width:none;width:100%;gap:16px;padding:6px 20px}
+body.focus #hands{flex:0 0 clamp(140px,17vw,230px);width:auto}
+body.focus #keyboard{min-width:0;max-width:1150px;margin:auto}
+body.focus .key{height:clamp(28px,4.2vh,38px);max-width:none;font-size:13px}
+body.focus .wide-key{font-size:11px;max-width:none}body.focus .key-row{margin:3px 0}
+body.focus .key-row:last-child .key{max-width:300px}
+body.focus .keyboard-panel .coach-note{display:none}
+body.focus .stats{display:none}
+body.focus #status{grid-column:1/-1;grid-row:4;margin:0;font-size:12px;min-height:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.focus #previewPanel{display:none;min-width:0;min-height:0;margin:0;overflow:auto}
+body.focus.preview-open main:has(#previewPanel:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(280px,32%)}
+body.focus.preview-open #previewPanel:not([hidden]){display:flex;flex-direction:column;grid-column:2;grid-row:2}
+body.focus #previewFrame{flex:1;min-height:120px;height:100%;width:100%}
+body.focus #previewPanel .coach-note{padding-top:8px}
+/* Textarea width must not feed its own parent's scroll width on every keystroke. */
+.code-stack{flex:none;min-width:calc(100% - 54px);width:max-content}#input{max-width:100%}
+@media(max-height:650px){body.focus header{height:44px;min-height:44px}body.focus main{gap:5px;padding-top:5px;grid-template-rows:34px minmax(0,1fr) auto 20px}body.focus .key{height:27px}body.focus #hands{flex-basis:140px}body.focus .coach{padding:3px 12px}body.focus .key-row{margin:2px 0}body.focus .editor-footer span{display:none}}
+@media(max-width:760px){body.focus .brand strong{display:none}body.focus .rep span{display:none}body.focus #hands{flex-basis:115px}body.focus .coach{gap:8px;padding:6px}body.focus .key{font-size:11px}body.focus .wide-key{font-size:9px}body.focus main{padding:6px;gap:6px}body.focus .panel-title span{font-size:11px}body.focus.preview-open #previewPanel:not([hidden]){position:absolute;inset:52px 8px auto;max-height:55%;z-index:5;box-shadow:0 10px 30px #000a}body.focus.preview-open main:has(#previewPanel:not([hidden])){grid-template-columns:minmax(0,1fr)}}
+/* Tiny windows / very high zoom retain scrolling instead of clipping controls. */
+@media(max-height:430px),(max-width:520px){body.focus{height:auto;min-height:100dvh;overflow:auto}body.focus main{height:auto;min-height:calc(100dvh - 50px);grid-template-rows:auto minmax(190px,1fr) auto 22px}body.focus .typing-area{max-height:45vh}body.focus .toolbar{flex-wrap:wrap}body.focus #keyboard{min-width:430px}body.focus .coach{overflow:auto}body.focus #hands{flex-basis:110px}body.focus header{flex-wrap:wrap;height:auto;min-height:50px}}

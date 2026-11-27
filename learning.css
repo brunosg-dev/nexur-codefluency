@@ -1,0 +1,35 @@
+
+header{gap:12px!important}body:not(.focus) header{grid-template-columns:minmax(0,1fr) auto auto auto auto}.badge{display:none}
+#homePanel{display:none}body.home #homePanel{display:block}body.home main>section:not(#homePanel),body.home main>.intro,body.home #status{display:none!important}
+body.home main>details:not([open]){display:none}body.home #focus,body.home #fullscreen{display:none}body.home #goHome{display:none}
+body:not(.home) .intro{display:none}body:not(.home):not(.focus) #settingsPanel{display:none}body:not(.home):not(.focus).settings-open #settingsPanel{display:grid}
+body:not(.home) #settingsToggle,body:not(.home) #previewToggle{display:inline-block}
+.home-actions,.home-cards{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0}.home-cards article{flex:1 1 180px}.home-cards article,.course-card,.backup-card{padding:20px;border:1px solid var(--border);border-radius:10px;background:var(--panel)}.home-cards h2,.course-card h2,.backup-card h2{margin:0 0 10px}.home-cards p,.course-card p,#homePanel>p{color:var(--muted)}.backup-card{margin-top:20px}.backup-card label{margin-top:16px;max-width:100%}#importStudy{max-width:100%}#backupStatus{white-space:pre-wrap;overflow-wrap:anywhere}
+#challengePanel{padding:12px 16px;border-bottom:1px solid var(--border);overflow:auto;max-height:260px;flex-shrink:0;font-size:14px}#challengeSteps{padding-left:22px;margin:8px 0}.challenge-actions{display:flex;flex-wrap:wrap;gap:8px}.challenge-actions button{padding:6px 10px;font-size:13px}#challengeResult{white-space:pre-wrap;margin:8px 0;color:var(--accent)}#challengeHint{color:var(--muted)}#labLanguageLabel{padding:10px 16px;flex-direction:row;align-items:center;flex-wrap:wrap}#labLanguage{min-width:140px}
+body.guide-hidden #keyboardPanel{display:none!important}body:not(.result-open) #previewFrame,body:not(.result-open) #previewPanel>.coach-note,body:not(.result-open) #cssFixture{display:none!important}body:not(.console-open) #consoleSection{display:none}body:not(.preview-open) #previewPanel{display:none!important}
+body:not(.home):not(.focus) .toolbar{justify-content:flex-start}.toolbar .rep{margin-left:auto}body:not(.home):not(.focus) #previewPanel{margin-top:16px}
+body.focus .toolbar{flex-wrap:wrap}body.focus main{grid-template-rows:auto minmax(0,1fr) auto 24px}body.focus #challengePanel{max-height:38vh}body.focus #referenceBox{max-height:35vh;flex-shrink:0}body.focus .editor-card:has(#referenceBox:not([hidden])) .typing-area{display:flex;min-height:100px}body.focus #consoleToggle,body.focus #guideToggle{font-size:12px;padding:5px 9px}body.focus .rep{gap:5px}body.focus #challengePanel~.hint{display:none}
+@media(max-width:850px){body:not(.focus) header{grid-template-columns:minmax(0,1fr) auto auto auto}body:not(.focus) #goHome{grid-column:auto}.home-cards{display:grid;grid-template-columns:1fr}body:not(.home):not(.focus) aside{display:none}}
+@media(max-width:540px){body:not(.focus) header{grid-template-columns:repeat(3,minmax(0,1fr))}body:not(.focus) .brand{grid-column:1/-1}.toolbar .rep{margin-left:0}.home-actions button{width:100%}}
+
+#refreshResult{font-size:12px;padding:5px 8px}body:not(.result-open) #refreshResult{display:none}body.home #projectPanel[open],body.home #customPanel[open]{scroll-margin-top:100px}
+
+.concept-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-bottom:20px}.concept-fields label{display:grid;gap:8px;min-width:0}#promptText{width:100%;min-height:260px;margin-top:12px}#customInstructions,#customHints,#customVariation{min-height:100px}#freeBrief{padding:12px 18px;margin:0;white-space:pre-wrap;max-height:20vh;overflow:auto}#challengeHint{white-space:pre-wrap}#conceptPanel[hidden],#freeBrief[hidden]{display:none}
+
+body .toolbar #advancePhase{font-size:13px;padding:6px 10px;line-height:1.3;min-height:32px;align-self:center;flex:0 0 auto}#advancePhase:disabled{opacity:.45;cursor:not-allowed}
+
+/* Keep the brief bounded independently of the editable code. */
+#challengePanel .brief-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto}
+#toggleBrief{font-size:12px;padding:5px 9px}
+#briefContent[hidden]{display:none}
+body #challengePanel{display:flex;flex-direction:column;overflow:hidden;padding:8px 12px;min-height:40px;max-height:240px;flex:0 1 auto}
+body #challengePanel[hidden]{display:none}
+#briefContent{min-height:0;overflow:auto;overscroll-behavior:contain}
+body.focus #challengePanel{max-height:min(28vh,210px);flex-shrink:1}
+body.focus .editor-card{overflow:auto}
+body.focus .typing-area,body.focus .editor-card:has(#referenceBox:not([hidden])) .typing-area{display:flex;min-height:140px;flex:1 0 140px}
+body.focus #keyboardPanel{max-height:26vh;overflow:auto}
+body.focus #hands{flex-basis:clamp(100px,12vw,170px)}
+body.focus .key{height:clamp(20px,3.2vh,30px)}
+body.focus main{grid-template-rows:auto minmax(240px,1fr) auto 24px;overflow:auto}
+@media(max-height:600px){body.focus #challengePanel{max-height:150px}body.focus #keyboardPanel{max-height:150px}}
