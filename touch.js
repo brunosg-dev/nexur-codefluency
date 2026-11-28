@@ -30,3 +30,6 @@ var TouchKeyboard=(()=>{
  if(typeof matchMedia==='function')enable(matchMedia('(pointer: coarse)').matches);
  return {press,enable};
 })();
+
+$('keySize').onclick=()=>{const compact=document.body.classList.toggle('compact-keys');$('keySize').textContent=compact?'Larger keys':'Compact keys';$('keySize').setAttribute('aria-pressed',String(!compact));};
+$('backToCode').onclick=()=>{document.body.classList.remove('result-open','console-open');setStudyPanels();};

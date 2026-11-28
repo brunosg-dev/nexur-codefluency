@@ -80,7 +80,7 @@ if(stored.selected?.startsWith('free-lab-')){const lang=stored.selected.slice(9)
 Learning.afterSelect();Learning.home();
 
 // Result, console and finger guide are independently visible.
-function setStudyPanels(){const result=document.body.classList.contains('result-open'),consoleOpen=document.body.classList.contains('console-open');document.body.classList.toggle('preview-open',result||consoleOpen);$('previewToggle').setAttribute('aria-pressed',String(result));$('previewToggle').textContent=result?'Hide result':'Result';$('consoleToggle').setAttribute('aria-pressed',String(consoleOpen));}
+function setStudyPanels(){if(typeof matchMedia==='function'&&matchMedia('(max-width: 760px)').matches&&(document.body.classList.contains('result-open')||document.body.classList.contains('console-open')))input.blur();const result=document.body.classList.contains('result-open'),consoleOpen=document.body.classList.contains('console-open');document.body.classList.toggle('preview-open',result||consoleOpen);$('previewToggle').setAttribute('aria-pressed',String(result));$('previewToggle').textContent=result?'Hide result':'Result';$('consoleToggle').setAttribute('aria-pressed',String(consoleOpen));}
 $('previewToggle').onclick=()=>{document.body.classList.toggle('result-open');setStudyPanels();};
 $('consoleToggle').onclick=()=>{document.body.classList.toggle('console-open');setStudyPanels();};
 setStudyPanels();
