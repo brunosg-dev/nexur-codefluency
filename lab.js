@@ -54,12 +54,12 @@ const Lab = (() => {
   el('keyboardDetection').textContent=el('keyboardLayout').value==='auto'?`Suggested: ${names[layout]} · browser language ${browserLanguages[0]||'unavailable'} · change if needed`:`Selected: ${names[layout]} · saved on this browser`;
   if(layout==='off')return;
   const uk=layout.startsWith('uk-'),iso=uk||['br','pt','it','de','es'].includes(layout);el('keyboard').dataset.layout=layout;
-  const add=(row,label,base,shift,finger,wide=false)=>{const node=document.createElement('span');node.className='key'+(wide?' wide-key':'');
+  const add=(row,label,base,shift,finger,wide=false)=>{const node=document.createElement('button');node.type='button';node.className='key'+(wide?' wide-key':'');
    const alt=uk&&base==='4'?'€':altMaps[layout]?.[base]||null;
    const altShift=layout==='it'?({'è':'{','+':'}'}[base]||null):null;
    if(!wide&&base.length===1&&shift!==base.toUpperCase()){const upper=document.createElement('small');upper.className='key-shift';upper.textContent=shift;node.append(upper);const lower=document.createElement('span');lower.textContent=label;node.append(lower);}else node.textContent=label;
    if(alt){const extra=document.createElement('small');extra.className='key-alt';extra.textContent=alt;node.append(extra);}
-   node.title=`${fingerNames[finger]}${!wide?' · '+base+' / Shift + '+shift:''}${alt?' / AltGr + '+alt:''}${altShift?' / Shift + AltGr + '+altShift:''}`;row.append(node);keyNodes.push({node,base,shift,alt,altShift,finger});};
+   node.title=`${fingerNames[finger]}${!wide?' · '+base+' / Shift + '+shift:''}${alt?' / AltGr + '+alt:''}${altShift?' / Shift + AltGr + '+altShift:''}`;node.setAttribute('aria-label',label);node.onpointerdown=e=>e.preventDefault();node.onclick=()=>{if(typeof TouchKeyboard!=='undefined')TouchKeyboard.press({base,shift,alt,altShift});};row.append(node);keyNodes.push({node,base,shift,alt,altShift,finger});};
   rows[layout].forEach(([base,shift],r)=>{const row=document.createElement('div');row.className='key-row';if(r===1)add(row,'Tab','\t','\t',0,true);if(r===2)add(row,'Caps','CapsLock','CapsLock',0,true);if(r===3)add(row,'Shift','ShiftLeft','ShiftLeft',0,true);
    [...base].forEach((c,i)=>add(row,c,c,shift[i],iso&&r===3?(i===0?0:fingerFor(r,i-1)):fingerFor(r,i)));
    if(r===0)add(row,'⌫','Backspace','Backspace',9,true);if(r===1&&!iso)add(row,'\\','\\','|',9);if(r===2)add(row,layout==='uk-dell'?'↵ Enter':'Enter','\n','\n',9,true);if(r===3)add(row,'Shift','ShiftRight','ShiftRight',9,true);el('keyboard').append(row);
@@ -116,5 +116,5 @@ const Lab = (() => {
  let previousFocus=false;
  el('fullscreen').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else{previousFocus=document.body.classList.contains('focus');await document.documentElement.requestFullscreen();focusMode(true);}}catch{el('status').textContent='Full screen unavailable in this browser. Use Focus mode or F11.';}};
  document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;el('fullscreen').textContent=active?'Exit full screen':'Full screen';el('fullscreen').setAttribute('aria-pressed',String(active));if(!active)focusMode(previousFocus);});
- buildHands();buildKeyboard();return {cancelPreview:()=>clearTimeout(timer),update,previewDocument,keyInfo,rows,suggestLayout,currentLayout};
+ buildHands();buildKeyboard();return {keys:()=>keyNodes,cancelPreview:()=>clearTimeout(timer),update,previewDocument,keyInfo,rows,suggestLayout,currentLayout};
 })();

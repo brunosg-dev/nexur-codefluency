@@ -21,7 +21,7 @@ function boot(projects=false,learning=false){
  vm.runInContext(source,context);
  if(projects||learning)vm.runInContext(fs.readFileSync(path.join(__dirname,'projects.js'),'utf8'),context);
  if(learning)vm.runInContext(fs.readFileSync(path.join(__dirname,'learning.js'),'utf8'),context);
- if(learning)vm.runInContext(fs.readFileSync(path.join(__dirname,'concepts.js'),'utf8'),context);
+ if(learning){vm.runInContext(fs.readFileSync(path.join(__dirname,'concepts.js'),'utf8'),context);vm.runInContext(fs.readFileSync(path.join(__dirname,'touch.js'),'utf8'),context);}
  return {elements,run:code=>vm.runInContext(code,context)};
 }
 const {elements:e,run}=boot();
@@ -225,4 +225,20 @@ console.log('PASS: personal teaching guides persist, self-review is explicit, em
  e.toggleBrief.onclick();assert.equal(e.briefContent.hidden,false);
  assert.equal(e.input.value,'my attempt');
  console.log('PASS: challenge instructions collapse and reopen without changing code or cursor.');
+}
+
+{
+ const touch=boot(true,true), e=touch.elements,r=touch.run;
+ r("select({id:'touch-test',name:'Touch',language:'javascript',code:'A!b'})");e.mode.value='guided';e.mode.onchange();
+ r("TouchKeyboard.press({base:'ShiftLeft'});TouchKeyboard.press({base:'a',shift:'A'})");
+ assert.equal(e.input.value,'A');assert.equal(e.input.inputMode,'none');
+ r("TouchKeyboard.press({base:'ShiftLeft'});TouchKeyboard.press({base:'1',shift:'!'})");assert.equal(e.input.value,'A!');
+ r("TouchKeyboard.press({base:'x',shift:'X'});TouchKeyboard.press({base:'Backspace'})");assert.equal(e.input.value,'A!');
+ r("TouchKeyboard.press({base:'b',shift:'B'})");assert.equal(r('done'),true);
+ r("TouchKeyboard.press({base:'x',shift:'X'})");assert.equal(e.input.value,'A!b');
+ e.mode.value='free';e.mode.onchange();
+ r("TouchKeyboard.press({base:'CapsLock'});TouchKeyboard.press({base:'a',shift:'A'});TouchKeyboard.press({base:'b',shift:'B'})");
+ assert.equal(e.input.value,'AB');
+ r("TouchKeyboard.enable(false)");assert.equal(e.input.inputMode,'text');
+ console.log('PASS: touch keyboard shifts, symbols, caps lock, backspace, completion, locked rounds and native keyboard toggle.');
 }
