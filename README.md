@@ -35,3 +35,12 @@ The home page prioritizes Create my exercise and Explore a concept. The concept 
 Paste the returned reference, reconstruction instructions, hints and variation into a personal exercise. Guided typing follows the reference; the step-by-step personal challenge uses explicit self-review (no automatic grading); Free lab displays the optional variation. Prepared built-in challenges retain their existing automatic checks. Learning guides are included in study backups. Existing exercises without a guide remain usable.
 
 The practice toolbar includes Next: step-by-step challenge / Next: free lab. Moving on preserves each mode’s draft and does not require reaching the repetition target. Exercises without a brief go directly to Free lab. Ordinary console output has no log prefix; warnings and errors remain labeled. The teaching prompt now asks for one consistent analogy, execution tracing and separated prediction feedback.
+
+## Project studio
+Open studio.html or Create project on the home page. Projects use a separate local browser store (nexur-studio-v1), with cumulative file editing, optional guides and self-reviewed stages. The river mean sample provides six steps and optional numeric-output checks. Existing practice projects remain available and can be copied into the studio.
+
+Use Project backup for files, guide and reflections; Export files downloads a ZIP of code only. Studio backups are separate from Export studies on the practice home page. Restore adds a copy, never overwrites another project.
+
+Web preview resolves relative HTML stylesheet and classic script links. No packages, ES modules, remote resources, binary uploads or multi-page navigation are supported in this first version. Console mode runs the selected JavaScript file in a disposable worker with a two-second limit; web DOM JavaScript runs in a sandboxed iframe. Saved projects and imported guides never execute until Run is pressed. GitHub account connection is not included.
+
+Checks: node test.cjs and node studio.test.cjs.

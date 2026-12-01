@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const core=require('./studio-core.js');
+const vm=require('node:vm'),fs=require('node:fs');
+const ctx=vm.createContext({});vm.runInContext(fs.readFileSync(__dirname+'/studio-course.js','utf8'),ctx);
+const sample=JSON.parse(vm.runInContext('JSON.stringify(RiverCourse)',ctx));
+assert.equal(core.validate(sample).steps.length,6);
+for(const path of ['../secret','/file','a/../../b','a//b','__proto__','a\\b','a/..','https://evil.test/x'])assert.equal(core.pathOK(path),false,path);
+assert.equal(core.resolve('pages/index.html','../css/style.css'),'css/style.css');
+assert.equal(core.resolve('index.html','./js/main.js?v=1'),'js/main.js');
+assert.throws(()=>core.resolve('index.html','../escape.js'));
+assert.throws(()=>core.resolve('index.html','https://example.com/x.js'));
+assert.throws(()=>core.validate({...sample,entry:'missing.js'}));
+assert.throws(()=>core.validate({...sample,runtime:'web'}));
+assert.throws(()=>core.validate({...sample,files:[...sample.files,{path:'MAIN.js',code:''}]}));
+assert.throws(()=>core.validate({...sample,steps:[{title:'test',hints:'invalid'}]}));
+assert.throws(()=>core.validate({...sample,files:[{path:'main.js',code:'x'.repeat(100001)}]}));
+(async()=>{const bytes=new Uint8Array(await core.zip([{path:'css/style.css',code:'/* Olá */'},{path:'index.html',code:'<h1>Hello</h1>'}]).arrayBuffer());const view=new DataView(bytes.buffer);assert.equal(view.getUint32(0,true),0x04034b50);assert.equal(view.getUint16(bytes.length-12,true),2);assert.equal(view.getUint32(bytes.length-22,true),0x06054b50);console.log('PASS: project schema, path traversal, linked paths, entry validation, duplicate paths, guide limits, ZIP records and UTF-8 payload.');})();

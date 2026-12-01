@@ -81,3 +81,5 @@ body.focus main{grid-template-rows:auto minmax(240px,1fr) auto 24px;overflow:aut
  body.focus #consoleSection{flex:1;min-height:0;overflow:auto}
 }
 @media(max-width:760px) and (max-height:500px){body.focus .key{height:28px}body.focus.compact-keys .key{height:24px}}
+
+.studio-link{display:inline-block;padding:10px 16px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);text-decoration:none}.studio-link.wide{display:block;margin:12px 0;text-align:center}
