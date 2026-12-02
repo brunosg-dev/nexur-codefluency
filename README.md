@@ -1,33 +1,32 @@
-# Atualização: início, desafios e laboratório
+# Update: Home, Challenges, and Lab
 
-A aplicação agora abre no Início. A biblioteca permite escolher exercícios e projetos, e Continue practice retoma o selecionado. A prática abre no modo Focus; Home volta à biblioteca. Full Stack aparece como trilha em preparação, sem oferta de curso pronta.
+The application now opens on the Home screen. The library lets you choose exercises and projects, and Continue practice resumes the selected item. Practice opens in Focus mode; Home takes you back to the library. Full Stack is shown as a learning path under development, rather than an available course.
 
-Os controles Result, Console e Finger guide são independentes. Auto-update HTML / CSS controla a atualização automática, sem desativar o console. Refresh result atualiza o HTML/CSS manualmente; Run JavaScript aplica as interações.
+The Result, Console, and Finger guide controls work independently. Auto-update HTML / CSS controls automatic updates without disabling the console. Refresh result manually refreshes the HTML/CSS; Run JavaScript applies interactions.
 
-## Modos de aprendizagem atuais
+## Current learning modes
 
-- Guided typing: comparação exata para praticar a referência.
-- Step-by-step challenge: quatro atividades preparadas (variáveis, funções, HTML e CSS), com instruções, dicas, consulta ao exemplo sem apagar a tentativa e Check solution. A cor não acusa diferenças caractere a caractere. As verificações cobrem os critérios listados, não provam domínio geral nem analisam todas as etapas de implementação. O resultado registra se houve apoio. Exercícios importados e projetos sem critérios preparados não oferecem esse modo.
-- Free lab: escolha explícita da linguagem em exercícios avulsos; em projetos, a linguagem vem da aba. End session registra a sessão sem atribuir aprovação.
+- Guided typing: exact comparison against the reference code for typing practice.
+- Step-by-step challenge: four prepared activities (variables, functions, HTML, and CSS), with instructions, hints, the option to view the example without erasing your attempt, and Check solution. Colour feedback does not highlight character-by-character differences. Checks cover the listed criteria; they do not prove general mastery or analyse every implementation step. The result records whether help was used. Imported exercises and projects without prepared criteria do not offer this mode.
+- Free lab: you explicitly select a language for standalone exercises; in projects, the language comes from the active tab. End session records the session without marking it as passed.
 
-Os desafios JavaScript executam em um worker descartável com limite de 1,5 segundo. A prévia interativa continua no iframe e não possui esse limite. A página bloqueia conexões via CSP. Verificações HTML usam o DOM; CSS usa CSSOM para os seletores e propriedades da atividade.
+JavaScript challenges run in a disposable worker with a 1.5-second time limit. The interactive preview still runs in an iframe and does not have that limit. The page blocks network connections through its Content Security Policy (CSP). HTML checks use the DOM; CSS checks use CSSOM to inspect the activity's selectors and properties.
 
-## Persistência e backup
+## Persistence and backups
 
-Rascunhos avulsos são preservados por exercício/modo em nexur-learning-v1; projetos conservam seu armazenamento próprio. Referências alteradas não recuperam tentativas antigas incompatíveis. As antigas contagens de memória permanecem armazenadas; as novas conclusões usam a chave de modo challenge.
+Drafts for standalone exercises are saved per exercise and mode in nexur-learning-v1; projects retain their own storage. Changed reference code does not restore incompatible older attempts. Previous memory-practice counts remain stored; new completions use the challenge-mode key.
 
-Export studies baixa um JSON com exercícios, projetos, preferências, rascunhos e progresso. Import a backup valida o arquivo e pede confirmação antes de substituir os estudos locais. Se uma gravação falhar, tenta restaurar os valores anteriores. Guarde um backup antes de importar.
+Export studies downloads a JSON file containing exercises, projects, preferences, drafts, and progress. Import a backup validates the file and requests confirmation before replacing local study data. If a write fails, the application attempts to restore the previous values. Keep a backup before importing.
 
-## Verificação desta atualização
+## Verification of this update
 
-node test.cjs cobre os fluxos existentes e os novos: consulta sem perda, rascunhos por modo, retomada, seleção de linguagem, console independente, critérios JavaScript com soluções alternativas e incorretas, validação do backup e proteção contra sobrescrita na recarga. São testes com DOM simulado; a aparência, o Worker e CSSOM/DOM no navegador ainda exigem conferência real.
+node test.cjs covers existing and new workflows: viewing examples without losing work, drafts saved by mode, resuming, selecting a language, independent console controls, JavaScript criteria with alternative correct and incorrect solutions, backup validation, and protection against overwriting data on reload. These tests use a simulated DOM; the appearance, Worker behaviour, and CSSOM/DOM functionality still require testing in a real browser.
 
-## Abrir e testar
+## Opening and testing
 
-Abra index.html no mesmo navegador e endereço usados antes para manter acesso ao armazenamento existente. Na tela inicial, escolha um exemplo e use Settings para selecionar o modo. O projeto Interactive learning card mantém abas HTML/CSS/JavaScript. Novos projetos e exercícios são criados pela biblioteca.
+Open index.html in the same browser and at the same address you used previously to retain access to existing local storage. On the Home screen, select an example and use Settings to choose the mode. The Interactive learning card project retains its HTML/CSS/JavaScript tabs. New projects and exercises can be created from the library.
 
-A verificação visual desta atualização foi interrompida: a ferramenta não conseguiu identificar com segurança o endereço aberto no Chrome. Os testes locais passaram, mas não substituem a conferência visual e a execução dos desafios no navegador real.
-
+Visual verification of this update was interrupted because the tool could not reliably identify the address open in Chrome. The local tests passed, but they do not replace visual checks and testing challenges in a real browser.
 
 ## Personal concept practice
 The home page prioritizes Create my exercise and Explore a concept. The concept form prepares a detailed teaching prompt locally; it does not call an AI service. Copy it into your own assistant. The optional prompt viewer also supports manual copying when clipboard access is unavailable.
